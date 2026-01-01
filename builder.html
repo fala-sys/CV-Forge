@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CVForge – Create Your CV</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body class="bg-gray-50 font-sans">
+
+  <!-- HEADER -->
+  <header class="bg-white shadow-sm fixed top-0 w-full z-40">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <a><div class="flex items-center gap-2">
+        <div class="w-8 h-8 bg-blue-600 text-white font-bold rounded-lg flex items-center justify-center">CV</div>
+        <span class="font-semibold text-lg">CVForge</span>
+      </div></a>
+      <div class="hidden md:flex items-center gap-4">
+        <a href="index.html" class="text-gray-500 hover:text-gray-700 text-sm">Home</a>
+        <button onclick="confirmClear()" class="text-red-500 hover:text-red-700 text-sm">Clear All</button>
+      </div>
+      <div class="md:hidden">
+        <button id="menuBtn" class="focus:outline-none">
+          <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden bg-white shadow-md">
+      <a href="index.html" class="block px-6 py-2 text-gray-700 hover:bg-gray-100">Home</a>
+      <button onclick="confirmClear()" class="w-full text-left px-6 py-2 text-red-500 hover:bg-gray-100">Clear All</button>
+    </div>
+  </header>
+
+  <div class="h-20"></div>
+
+  <main class="max-w-7xl mx-auto px-6 py-10 grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+    <!-- LEFT: FORM -->
+    <section class="bg-white rounded-xl shadow-sm p-6">
+      <div class="mb-6">
+        <div class="flex justify-between items-center mb-1 text-sm text-gray-500 font-medium">
+          <span>Personal</span>
+          <span>Education</span>
+          <span>Experience</span>
+          <span>Skills</span>
+          <span>Referees</span>
+        </div>
+        <div class="w-full bg-gray-200 h-2 rounded-full relative">
+          <div id="stepProgress" class="bg-blue-600 h-2 rounded-full w-0 transition-all"></div>
+        </div>
+      </div>
+
+      <h2 id="stepTitle" class="text-xl font-semibold mb-6">Personal Information</h2>
+
+      <!-- STEP 1: Personal Info -->
+      <div class="step space-y-4">
+        <label for="name" class="text-sm font-medium text-gray-700">Full Name</label>
+        <input id="name" placeholder="John Doe" title="Enter your full name" class="w-full border border-gray-300 px-3 py-2 rounded-lg focus:ring-2 focus:ring-blue-300" />
+
+        <label for="phone" class="text-sm font-medium text-gray-700">Phone Number</label>
+        <input id="phone" placeholder="+265 99 123 4567" title="Enter your phone number" class="w-full border border-gray-300 px-3 py-2 rounded-lg focus:ring-2 focus:ring-blue-300" />
+
+        <label for="email" class="text-sm font-medium text-gray-700">Email Address</label>
+        <input id="email" type="email" placeholder="email@example.com" title="Enter your email" class="w-full border border-gray-300 px-3 py-2 rounded-lg focus:ring-2 focus:ring-blue-300" />
+
+        <label class="text-sm font-medium text-gray-700">Job Title</label>
+        <div class="flex gap-2">
+          <select id="titleSelect" title="Select your job title" class="w-2/3 border border-gray-300 px-3 py-2 rounded-lg focus:ring-2 focus:ring-blue-300">
+            <option value="">Select Job Title</option>
+            <option>Frontend Developer</option>
+            <option>Backend Developer</option>
+            <option>Software Engineer</option>
+            <option>Project Manager</option>
+            <option>Graphic Designer</option>
+            <option>Data Analyst</option>
+          </select>
+          <input id="customTitle" placeholder="Or type your own" title="Or type your custom job title" class="w-1/3 border border-gray-300 px-3 py-2 rounded-lg focus:ring-2 focus:ring-blue-300" />
+        </div>
+
+        <label for="photo" class="text-sm font-medium text-gray-700">Profile Photo</label>
+        <input type="file" id="photo" accept="image/*" title="Upload your profile photo" class="mt-2" />
+      </div>
+
+      <!-- STEP 2: Education -->
+      <div class="step hidden space-y-4">
+        <div id="educationContainer" class="space-y-4"></div>
+        <button type="button" onclick="addEducationEntry()" 
+                class="mt-2 bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition text-sm">
+          + Add Another Education
+        </button>
+      </div>
+
+      <!-- STEP 3: Experience -->
+      <div class="step hidden space-y-4">
+        <div id="experienceContainer" class="space-y-4"></div>
+        <button type="button" onclick="addExperienceEntry()" 
+                class="mt-2 bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition text-sm">
+          + Add Another Job
+        </button>
+        <p class="text-gray-500 text-sm mt-2">
+          Tips: Use action verbs and concise descriptions.
+        </p>
+      </div>
+
+      <!-- STEP 4: Skills -->
+      <div class="step hidden space-y-4">
+        <label class="text-sm font-medium text-gray-700">Select Skills</label>
+        <div class="flex gap-2 flex-wrap">
+          <button type="button" onclick="addSkill('Communication')" class="px-3 py-1 bg-gray-100 rounded-full text-sm hover:bg-blue-100 transition">Communication</button>
+          <button type="button" onclick="addSkill('Management')" class="px-3 py-1 bg-gray-100 rounded-full text-sm hover:bg-blue-100 transition">Management</button>
+          <button type="button" onclick="addSkill('Teamwork')" class="px-3 py-1 bg-gray-100 rounded-full text-sm hover:bg-blue-100 transition">Teamwork</button>
+        </div>
+        <label for="customSkill" class="text-sm font-medium text-gray-700 mt-2">Add Your Own Skill</label>
+        <input id="customSkill" placeholder="Type a skill" title="Type your custom skill" class="w-full border border-gray-300 px-3 py-2 rounded-lg mt-1 focus:ring-2 focus:ring-blue-300" />
+        <button type="button" onclick="addCustomSkill()" class="mt-2 bg-blue-600 text-white px-4 py-1 rounded-lg hover:bg-blue-700 transition text-sm">Add Skill</button>
+        <div id="skillsList" class="space-y-2 mt-2"></div>
+      </div>
+
+      <!-- STEP 5: Referees -->
+      <div class="step hidden space-y-4">
+        <div id="refereeContainer" class="space-y-4"></div>
+        <button type="button" onclick="addRefereeEntry()" 
+                class="mt-2 bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition text-sm">
+          + Add Another Referee
+        </button>
+      </div>
+
+      <!-- NAVIGATION -->
+      <div class="flex justify-between mt-8">
+        <button type="button" onclick="prevStep()" class="text-gray-500 hover:text-gray-700 transition">Previous</button>
+        <button type="button" onclick="nextStep()" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition">Next</button>
+      </div>
+    </section>
+
+    <!-- RIGHT: LIVE PREVIEW -->
+    <section id="cvPreview" class="bg-white rounded-xl shadow-lg p-6 relative">
+      <div class="flex items-center gap-4 mb-4">
+        <img id="previewPhoto" class="w-20 h-20 rounded-full object-cover hidden" alt="Profile Photo"/>
+        <div>
+          <h1 id="pName" class="text-2xl font-bold">John Doe</h1>
+          <p id="pTitle" class="text-gray-600">Job Title</p>
+          <p id="pEmail" class="text-sm text-gray-500 mt-1">email@example.com</p>
+          <p id="pPhone" class="text-sm text-gray-500 mt-1">+265 99 123 4567</p>
+        </div>
+      </div>
+
+      <hr class="my-4">
+
+      <h3 class="font-semibold">Education</h3>
+      <ul id="pEdu" class="list-disc pl-5 text-sm mb-3"></ul>
+
+      <h3 class="font-semibold">Experience</h3>
+      <ul id="pExperience" class="list-disc pl-5 text-sm mb-3"></ul>
+
+      <h3 class="font-semibold">Skills</h3>
+      <ul id="pSkills" class="flex flex-wrap gap-2 mt-2"></ul>
+
+      <!-- Referees Preview -->
+      <div id="refereePreviewSection" class="mt-4">
+        <h3 class="font-semibold">Referees</h3>
+        <ul id="pReferee" class="list-disc pl-5 text-sm"></ul>
+      </div>
+
+      <button id="downloadBtn" onclick="downloadPDF()" class="bg-blue-600 text-white w-full mt-6 py-3 rounded-lg hover:bg-blue-700 transition">Download PDF</button>
+    </section>
+
+  </main>
+
+<script>
+  // Hamburger menu
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+  mobileMenu.querySelectorAll('a, button').forEach(el => el.addEventListener('click',()=>mobileMenu.classList.add('hidden')));
+
+  // Step logic
+  let step = 0;
+  const steps = document.querySelectorAll('.step');
+  const stepTitle = document.getElementById('stepTitle');
+  const progress = document.getElementById('stepProgress');
+  const titles = ['Personal Information','Education','Experience','Skills','Referees'];
+  function showStep(){ steps.forEach((s,i)=>s.classList.toggle('hidden',i!==step)); stepTitle.innerText=titles[step]; progress.style.width=((step+1)/steps.length*100)+'%'; }
+  showStep();
+  function nextStep(){ if(step<steps.length-1) step++; showStep(); }
+  function prevStep(){ if(step>0) step--; showStep(); }
+
+  // Live Preview
+  const previewFields = ['name','phone','email'];
+  previewFields.forEach(id=>document.getElementById(id)?.addEventListener('input',updatePreview));
+  document.getElementById('titleSelect').addEventListener('change',updatePreview);
+  document.getElementById('customTitle').addEventListener('input',updatePreview);
+
+  function updatePreview(){
+    const name=document.getElementById('name').value||'John Doe';
+    const phone=document.getElementById('phone').value||'N/A';
+    const email=document.getElementById('email').value||'N/A';
+    const title=document.getElementById('customTitle').value.trim()||document.getElementById('titleSelect').value||'N/A';
+    document.getElementById('pName').innerText=name;
+    document.getElementById('pPhone').innerText=phone;
+    document.getElementById('pEmail').innerText=email;
+    document.getElementById('pTitle').innerText=title;
+  }
+
+  const photo=document.getElementById('photo');
+  const previewPhoto=document.getElementById('previewPhoto');
+  photo?.addEventListener('change', e=>{
+    const f=e.target.files[0]; if(!f) return;
+    const r=new FileReader();
+    r.onload=()=>{ previewPhoto.src=r.result; previewPhoto.classList.remove('hidden'); };
+    r.readAsDataURL(f);
+  });
+
+  // Skills
+  function addSkill(skill){
+    const exists = Array.from(document.getElementById('pSkills').children).some(el=>el.innerText===skill);
+    if(exists) return;
+    const span=document.createElement('span');
+    span.className='px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm inline-block mr-2 mb-2';
+    span.innerText=skill;
+    document.getElementById('skillsList').appendChild(span);
+    const liSpan=span.cloneNode(true);
+    document.getElementById('pSkills').appendChild(liSpan);
+  }
+  function addCustomSkill(){
+    const input=document.getElementById('customSkill');
+    if(input.value.trim()!==''){ addSkill(input.value.trim()); input.value=''; }
+  }
+
+  function confirmClear(){
+    if(confirm("Are you sure you want to clear all fields?")){
+      document.querySelectorAll('input').forEach(i=>i.value='');
+      document.querySelectorAll('select').forEach(s=>s.selectedIndex=0);
+      document.getElementById('pName').innerText='John Doe';
+      document.getElementById('pPhone').innerText='N/A';
+      document.getElementById('pEmail').innerText='N/A';
+      document.getElementById('pTitle').innerText='N/A';
+      document.getElementById('pEdu').innerHTML='';
+      document.getElementById('pExperience').innerHTML='';
+      document.getElementById('experienceContainer').innerHTML='';
+      document.getElementById('educationContainer').innerHTML='';
+      document.getElementById('pSkills').innerHTML='';
+      document.getElementById('skillsList').innerHTML='';
+      document.getElementById('previewPhoto').src='';
+      document.getElementById('previewPhoto').classList.add('hidden');
+      document.getElementById('customTitle').value='';
+      document.getElementById('refereeContainer').innerHTML='';
+      document.getElementById('pReferee').innerHTML='';
+      addEducationEntry();
+      addExperienceEntry();
+      addRefereeEntry();
+    }
+  }
+
+        function downloadPDF(){
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const educationFilled = Array.from(document.querySelectorAll('.education-entry input')).some(input=>input.value.trim()!=='' );
+        const experienceFilled = Array.from(document.querySelectorAll('.experience-entry input')).some(input=>input.value.trim()!=='' );
+
+        if(!name && !email && !phone && !educationFilled && !experienceFilled){
+          alert("Please fill at least some information before downloading your CV.");
+          return;
+        }
+
+        // Clone preview for PDF
+        const preview = document.getElementById('cvPreview');
+        const clone = preview.cloneNode(true);
+
+        // Remove download button from clone
+        const btnInClone = clone.querySelector('#downloadBtn');
+        if(btnInClone) btnInClone.remove();
+
+        // Fill empty fields with N/A for PDF
+        clone.querySelectorAll('li').forEach(li=>{
+          if(li.innerText.trim()==='') li.innerText='N/A';
+        });
+        ['pName','pPhone','pEmail','pTitle'].forEach(id=>{
+          const el = clone.querySelector('#'+id);
+          if(el && el.innerText.trim()==='') el.innerText='N/A';
+        });
+
+        html2pdf(clone,{
+          margin:0.5,
+          filename:'CVForge_CV.pdf',
+          html2canvas:{scale:2},
+          jsPDF:{unit:'in',format:'a4'}
+        });
+      }
+
+
+  // ------------------- EDUCATION -------------------
+  const educationContainer = document.getElementById('educationContainer');
+  function addEducationEntry(data = {}) {
+    const div = document.createElement('div');
+    div.className = 'education-entry bg-gray-50 p-4 rounded-lg shadow-sm space-y-2 relative';
+    div.innerHTML = `
+      <label>School / University</label>
+      <input type="text" placeholder="School / University" class="w-full border border-gray-300 px-3 py-2 rounded-lg school" value="${data.school||''}" />
+      <label>Degree</label>
+      <input type="text" placeholder="Degree (e.g. Bachelor, Diploma)" class="w-full border border-gray-300 px-3 py-2 rounded-lg degree" value="${data.degree||''}" />
+      <label>Field of Study</label>
+      <input type="text" placeholder="Field of Study" class="w-full border border-gray-300 px-3 py-2 rounded-lg fieldStudy" value="${data.field||''}" />
+      <label>Graduation Year</label>
+      <input type="number" placeholder="Graduation Year" class="w-full border border-gray-300 px-3 py-2 rounded-lg gradYear" value="${data.grad||''}" />
+      <button type="button" onclick="removeEducationEntry(this)" class="absolute top-2 right-2 text-red-500 hover:text-red-700 text-sm">Remove</button>
+    `;
+    educationContainer.appendChild(div);
+    div.querySelectorAll('input').forEach(inp => inp.addEventListener('input', updateEducationPreview));
+    updateEducationPreview();
+  }
+  function removeEducationEntry(btn) { btn.closest('.education-entry').remove(); updateEducationPreview(); }
+  function updateEducationPreview() {
+    const preview = document.getElementById('pEdu');
+    const eduEntries = document.querySelectorAll('.education-entry');
+    preview.innerHTML = '';
+    eduEntries.forEach(entry=>{
+      const school = entry.querySelector('.school')?.value;
+      const degree = entry.querySelector('.degree')?.value;
+      const field = entry.querySelector('.fieldStudy')?.value;
+      const grad = entry.querySelector('.gradYear')?.value;
+      const li = document.createElement('li');
+      li.innerText = [degree||'N/A', field||'N/A', school||'N/A', grad||'N/A'].filter(Boolean).join(' – ');
+      preview.appendChild(li);
+    });
+  }
+  addEducationEntry();
+
+  // ------------------- EXPERIENCE -------------------
+  const experienceContainer = document.getElementById('experienceContainer');
+  function addExperienceEntry(data={}) {
+    const div = document.createElement('div');
+    div.className='experience-entry bg-gray-50 p-4 rounded-lg shadow-sm space-y-2 relative';
+    div.innerHTML=`
+      <label>Job Title</label>
+      <input type="text" placeholder="Job Title" class="w-full border border-gray-300 px-3 py-2 rounded-lg expTitle" value="${data.title||''}" />
+      <label>Company</label>
+      <input type="text" placeholder="Company" class="w-full border border-gray-300 px-3 py-2 rounded-lg company" value="${data.company||''}" />
+      <label>Duration</label>
+      <input type="text" placeholder="e.g. Jan 2020 - Dec 2022" class="w-full border border-gray-300 px-3 py-2 rounded-lg duration" value="${data.duration||''}" />
+      <label>Description</label>
+      <input type="text" placeholder="Brief description" class="w-full border border-gray-300 px-3 py-2 rounded-lg desc" value="${data.desc||''}" />
+      <button type="button" onclick="removeExperienceEntry(this)" class="absolute top-2 right-2 text-red-500 hover:text-red-700 text-sm">Remove</button>
+    `;
+    experienceContainer.appendChild(div);
+    div.querySelectorAll('input').forEach(inp=>inp.addEventListener('input',updateExperiencePreview));
+    updateExperiencePreview();
+  }
+  function removeExperienceEntry(btn){ btn.closest('.experience-entry').remove(); updateExperiencePreview(); }
+  function updateExperiencePreview(){
+    const preview = document.getElementById('pExperience');
+    preview.innerHTML='';
+    document.querySelectorAll('.experience-entry').forEach(entry=>{
+      const title=entry.querySelector('.expTitle')?.value || 'N/A';
+      const company=entry.querySelector('.company')?.value || 'N/A';
+      const duration=entry.querySelector('.duration')?.value || 'N/A';
+      const desc=entry.querySelector('.desc')?.value || 'N/A';
+      const li=document.createElement('li');
+      li.innerText=`${title} at ${company} (${duration}) - ${desc}`;
+      preview.appendChild(li);
+    });
+  }
+  addExperienceEntry();
+
+  // ------------------- REFEREES -------------------
+  const refereeContainer = document.getElementById('refereeContainer');
+  function addRefereeEntry(data={}) {
+    const div = document.createElement('div');
+    div.className = 'referee-entry bg-gray-50 p-4 rounded-lg shadow-sm space-y-2 relative';
+    div.innerHTML = `
+      <label>Full Name</label>
+      <input type="text" placeholder="Referee Name" class="w-full border border-gray-300 px-3 py-2 rounded-lg name" value="${data.name||''}" />
+      <label>Position</label>
+      <input type="text" placeholder="Position" class="w-full border border-gray-300 px-3 py-2 rounded-lg position" value="${data.position||''}" />
+      <label>Organization</label>
+      <input type="text" placeholder="Organization" class="w-full border border-gray-300 px-3 py-2 rounded-lg organization" value="${data.organization||''}" />
+      <label>Email</label>
+      <input type="email" placeholder="Email" class="w-full border border-gray-300 px-3 py-2 rounded-lg email" value="${data.email||''}" />
+      <label>Phone</label>
+      <input type="text" placeholder="Phone" class="w-full border border-gray-300 px-3 py-2 rounded-lg phone" value="${data.phone||''}" />
+      <button type="button" onclick="removeRefereeEntry(this)" class="absolute top-2 right-2 text-red-500 hover:text-red-700 text-sm">Remove</button>
+    `;
+    refereeContainer.appendChild(div);
+    div.querySelectorAll('input').forEach(inp=>inp.addEventListener('input',updateRefereePreview));
+    updateRefereePreview();
+  }
+  function removeRefereeEntry(btn){ btn.closest('.referee-entry').remove(); updateRefereePreview(); }
+  function updateRefereePreview(){
+    const container = document.getElementById('pReferee');
+    container.innerHTML='';
+    document.querySelectorAll('.referee-entry').forEach(entry=>{
+      const name=entry.querySelector('.name')?.value || 'N/A';
+      const position=entry.querySelector('.position')?.value || 'N/A';
+      const org=entry.querySelector('.organization')?.value || 'N/A';
+      const email=entry.querySelector('.email')?.value || 'N/A';
+      const phone=entry.querySelector('.phone')?.value || 'N/A';
+      const li=document.createElement('li');
+      li.innerText=`${name} - ${position} at ${org} | Email: ${email} | Phone: ${phone}`;
+      container.appendChild(li);
+    });
+  }
+  addRefereeEntry();
+
+</script>
+
+</body>
+</html>

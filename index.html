@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CVForge – Build Your Professional CV</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+ <!-- Spacer to prevent overlap -->
+<div class="h-20"></div>
+
+<!-- NAVBAR -->
+<nav class="fixed top-0 z-50 w-full bg-white shadow-sm font-sans">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+
+    <!-- Logo -->
+    <a><div class="flex items-center gap-2">
+      <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white font-bold">
+        CV
+      </div>
+      <span class="font-semibold text-lg">CVForge</span>
+    </div></a>
+
+    <!-- Desktop Menu -->
+    <div class="hidden md:flex items-center gap-6">
+      <a href="#docs" class="text-sm font-medium text-gray-700 hover:text-blue-600 transition">
+        How it Works
+      </a>
+      <a href="#donate" class="text-sm font-medium text-gray-700 hover:text-blue-600 transition">
+        Donate
+      </a>
+      <a href="builder.html"
+         class="bg-blue-600 text-white text-sm font-semibold px-6 py-2.5 rounded-lg
+                hover:bg-blue-700 hover:-translate-y-0.5 transition shadow-md hover:shadow-lg">
+        Create CV
+      </a>
+    </div>
+
+    <!-- Hamburger -->
+    <button id="menu-btn"
+            class="md:hidden relative w-8 h-6 flex flex-col justify-between">
+      <span class="bar block h-0.5 w-full bg-gray-800 transition-all duration-300"></span>
+      <span class="bar block h-0.5 w-full bg-gray-800 transition-all duration-300"></span>
+      <span class="bar block h-0.5 w-full bg-gray-800 transition-all duration-300"></span>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu"
+       class="absolute top-full left-0 w-full bg-white border-t border-gray-100
+              transform -translate-y-6 opacity-0 pointer-events-none
+              transition-all duration-300 ease-out">
+    <div class="px-6 py-6 flex flex-col gap-4">
+      <a href="#docs" class="mobile-link text-sm font-medium text-gray-700 hover:text-blue-600 transition">
+        How it Works
+      </a>
+      <a href="#donate" class="mobile-link text-sm font-medium text-gray-700 hover:text-blue-600 transition">
+        Donate
+      </a>
+      <a href="builder.html"
+         class="mobile-link bg-blue-600 text-white text-sm font-semibold text-center
+                px-6 py-3 rounded-lg hover:bg-blue-700 transition">
+        Create CV
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="pt-32 pb-20">
+  <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+    <div>
+      <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-6">
+        Create a Professional CV<br />in Minutes
+      </h1>
+      <p class="text-gray-600 mb-8 max-w-lg">
+        CVForge helps you build a clean, job-ready CV using guided steps, live preview, and instant PDF download — no design skills required.
+      </p>
+      <div class="flex gap-4">
+        <a href="builder.html"
+          class="inline-block bg-blue-600 text-white px-8 py-3 rounded-lg font-medium
+          hover:bg-blue-700 transition duration-300">
+          Create My CV
+        </a>
+
+        <a href="#docs" class="px-6 py-3 rounded-lg border border-gray-300 font-medium hover:bg-gray-100 transition">How It Works</a>
+      </div>
+    </div>
+    <div class="relative">
+      <div class="bg-white shadow-xl rounded-xl p-6">
+        <p class="text-sm text-gray-500">Live CV Preview</p>
+        <div class="mt-4 space-y-3">
+          <div class="h-4 bg-gray-200 rounded w-3/4"></div>
+          <div class="h-3 bg-gray-200 rounded w-full"></div>
+          <div class="h-3 bg-gray-200 rounded w-5/6"></div>
+          <div class="h-3 bg-gray-200 rounded w-2/3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="docs" class="bg-white py-20">
+  <div class="max-w-4xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8">How CVForge Works</h2>
+
+    <div class="space-y-4">
+      <div class="border rounded-lg">
+        <button onclick="toggleStep(1)" class="w-full flex justify-between items-center p-4 font-medium">
+          1. Enter Your Information
+          <span id="icon-1">+</span>
+        </button>
+        <div id="step-1" class="hidden p-4 text-gray-600">
+          Fill in your personal details, education background, work experience, and skills using guided form sections. Each field includes examples to help you enter information correctly.
+        </div>
+      </div>
+
+      <div class="border rounded-lg">
+        <button onclick="toggleStep(2)" class="w-full flex justify-between items-center p-4 font-medium">
+          2. Upload a Photo (Optional)
+          <span id="icon-2">+</span>
+        </button>
+        <div id="step-2" class="hidden p-4 text-gray-600">
+          You may upload a professional profile photo, but this step is optional. CVForge allows you to generate a complete CV even without a photo.
+        </div>
+      </div>
+
+      <div class="border rounded-lg">
+        <button onclick="toggleStep(3)" class="w-full flex justify-between items-center p-4 font-medium">
+          3. Live CV Preview
+          <span id="icon-3">+</span>
+        </button>
+        <div id="step-3" class="hidden p-4 text-gray-600">
+          As you type, your CV updates instantly in the preview panel, allowing you to see exactly how your final document will look.
+        </div>
+      </div>
+
+      <div class="border rounded-lg">
+        <button onclick="toggleStep(4)" class="w-full flex justify-between items-center p-4 font-medium">
+          4. Download as PDF
+          <span id="icon-4">+</span>
+        </button>
+        <div id="step-4" class="hidden p-4 text-gray-600">
+          Once all required fields are completed and validated, you can download your CV as a clean, professional PDF ready for job applications.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DONATE SECTION -->
+<section id="donate" class="py-20 bg-gray-50">
+  <div class="max-w-4xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-6">Support CVForge</h2>
+    <p class="text-gray-600 mb-6">Your support helps maintain and improve this free CV builder.</p>
+    <div class="bg-white rounded-xl shadow p-6 space-y-4">
+      <p><strong>Airtel Money:</strong> 0997735600</p>
+      <p><strong>TNM Mpamba:</strong> 0884701499</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-gray-900 text-gray-300 py-10">
+  <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-8">
+    <div>
+      <h3 class="font-semibold text-white mb-2">CVForge</h3>
+      <p class="text-sm">Build modern, professional CVs with ease.</p>
+    </div>
+    <div>
+      <h4 class="font-semibold text-white mb-2">Contact</h4>
+      <p class="text-sm">Louis Masapi</p>
+      <p class="text-sm">Email: <a href="mailto:masapilouisjnr@gmail.com" class="underline hover:text-white">masapilouisjnr@gmail.com</a></p>
+      <p class="text-sm"><a href="tel:0884701499" class="underline hover:text-white">Call: 0884701499</a></p>
+      <p class="text-sm"><a href="https://wa.me/0997735600" target="_blank" class="underline hover:text-white">WhatsApp: 0997735600</a></p>
+    </div>
+    <div class="text-sm md:text-right">
+      © 2025 CVForge. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<!-- DONATE MODAL -->
+<div id="donateModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+  <div class="bg-white rounded-xl shadow-lg max-w-lg w-full p-6 relative">
+    <button onclick="closeDonateModal()" class="absolute top-3 right-3 text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+    <h3 class="text-2xl font-bold mb-4">Support CVForge</h3>
+    <p class="mb-4">Your donations help maintain and improve this free CV builder. Here’s how you can support:</p>
+    <ul class="list-disc pl-5 mb-4 text-gray-700 space-y-1">
+      <li>Keep CVForge free for everyone</li>
+      <li>Help improve features and templates</li>
+      <li>Support ongoing server and hosting costs</li>
+    </ul>
+    <p class="font-semibold">Payment Details:</p>
+    <p>Airtel Money: <strong>0997735600</strong></p>
+    <p>TNM Mpamba: <strong>0884701499</strong></p>
+    <button onclick="closeDonateModal()" class="mt-4 bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition">Close</button>
+  </div>
+</div>
+
+<!-- JS -->
+<script>
+  // Hamburger menu
+  const btn = document.getElementById('menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  const bars = btn.querySelectorAll('.bar');
+
+  function openMenu() {
+    menu.classList.remove('-translate-y-6', 'opacity-0', 'pointer-events-none');
+    menu.classList.add('translate-y-0', 'opacity-100');
+
+    bars[0].classList.add('rotate-45', 'translate-y-2');
+    bars[1].classList.add('opacity-0');
+    bars[2].classList.add('-rotate-45', '-translate-y-2');
+  }
+
+  function closeMenu() {
+    menu.classList.add('-translate-y-6', 'opacity-0', 'pointer-events-none');
+    menu.classList.remove('translate-y-0', 'opacity-100');
+
+    bars[0].classList.remove('rotate-45', 'translate-y-2');
+    bars[1].classList.remove('opacity-0');
+    bars[2].classList.remove('-rotate-45', '-translate-y-2');
+  }
+
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    menu.classList.contains('opacity-100') ? closeMenu() : openMenu();
+  });
+
+  document.addEventListener('click', closeMenu);
+
+  document.querySelectorAll('.mobile-link').forEach(link =>
+    link.addEventListener('click', closeMenu)
+  );
+
+  // Toggle Steps
+  function toggleStep(step) {
+    const allSteps = document.querySelectorAll('[id^="step-"]');
+    const allIcons = document.querySelectorAll('[id^="icon-"]');
+
+    allSteps.forEach(s => s.classList.add('hidden'));
+    allIcons.forEach(i => i.textContent = '+');
+
+    const content = document.getElementById(`step-${step}`);
+    const icon = document.getElementById(`icon-${step}`);
+
+    if (content.classList.contains('hidden')) {
+      content.classList.remove('hidden');
+      icon.textContent = '−';
+    }
+  }
+
+  console.assert(typeof toggleStep === 'function', 'toggleStep function should be defined');
+
+  // DONATE MODAL
+  const donateModal = document.getElementById('donateModal');
+  function openDonateModal() {
+    donateModal.classList.remove('hidden');
+    donateModal.classList.add('flex');
+  }
+  function closeDonateModal() {
+    donateModal.classList.add('hidden');
+    donateModal.classList.remove('flex');
+  }
+
+  // Automatically show donate modal every 15 seconds
+  setInterval(() => {
+    if(donateModal.classList.contains('hidden')) {
+      openDonateModal();
+    }
+  }, 150000); // 150000ms =15s
+</script>
+
+</body>
+</html>
